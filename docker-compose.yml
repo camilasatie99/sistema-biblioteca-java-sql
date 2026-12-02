@@ -1,0 +1,21 @@
+# Sobe o PostgreSQL já com a estrutura e os dados de exemplo (scripts de sql/init rodam na primeira vez).
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: biblioteca
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: biblioteca
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U biblioteca -d biblioteca"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  dados:
